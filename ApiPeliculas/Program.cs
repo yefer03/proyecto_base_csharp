@@ -17,6 +17,7 @@ builder.Services.AddSwaggerGen();
 
 // Agregamos el repositorio
 builder.Services.AddScoped<ICategoriaRepositorio, CategoriaRepositorio>();
+builder.Services.AddScoped<IPeliculaRepositorio, PeliculaRepositorio>();
 
 // Agregamos el automapper
 builder.Services.AddAutoMapper(typeof(PeliculasMapper));
