@@ -1,13 +1,14 @@
 ﻿using ApiPeliculas.Modelos;
 using ApiPeliculas.Modelos.Dtos;
+using ApiPeliculas.Modelos.Dtos.PeliculaDtos;
 using ApiPeliculas.Repositorio.IRepositorio;
 using AutoMapper;
 using Microsoft.AspNetCore.Mvc;
-using static ApiPeliculas.Modelos.Dtos.CrearPeliculaDto;
+using static ApiPeliculas.Modelos.Dtos.PeliculaDtos.CrearPeliculaDto;
 
 namespace ApiPeliculas.Controllers
 {
-    [Route("api/[controller]")]
+    [Route("api/peliculas")]
     [ApiController]
     public class PeliculasController : ControllerBase
     {

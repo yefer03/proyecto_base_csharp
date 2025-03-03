@@ -1,6 +1,6 @@
 ﻿using System.ComponentModel.DataAnnotations.Schema;
 
-namespace ApiPeliculas.Modelos.Dtos
+namespace ApiPeliculas.Modelos.Dtos.PeliculaDtos
 {
     public class PeliculaDto
     {

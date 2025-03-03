@@ -15,9 +15,22 @@ builder.Services.AddControllers();
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 
+
+//Soporte para CORS
+//Se pueden habilitar: 1-Un dominio, 2-multiples dominios,
+//3-cualquier dominio (Tener en cuenta seguridad)
+//Usamos de ejemplo el dominio: http://localhost:3223, se debe cambiar por el correcto
+//Se usa (*) para todos los dominios
+builder.Services.AddCors(p => p.AddPolicy("PoliticaCors", build =>
+{
+    build.WithOrigins("*").AllowAnyMethod().AllowAnyHeader();
+}));
+
+
 // Agregamos el repositorio
 builder.Services.AddScoped<ICategoriaRepositorio, CategoriaRepositorio>();
 builder.Services.AddScoped<IPeliculaRepositorio, PeliculaRepositorio>();
+builder.Services.AddScoped<IUsuarioRepositorio, UsuarioRepositorio>();
 
 // Agregamos el automapper
 builder.Services.AddAutoMapper(typeof(PeliculasMapper));
@@ -32,6 +45,8 @@ if (app.Environment.IsDevelopment())
 }
 
 app.UseHttpsRedirection();
+
+app.UseCors("PoliticaCors");
 
 app.UseAuthorization();
 

@@ -1,12 +1,12 @@
 ﻿using ApiPeliculas.Modelos;
-using ApiPeliculas.Modelos.Dtos;
+using ApiPeliculas.Modelos.Dtos.CategoriaDtos;
 using ApiPeliculas.Repositorio.IRepositorio;
 using AutoMapper;
 using Microsoft.AspNetCore.Mvc;
 
 namespace ApiPeliculas.Controllers
 {
-    [Route("api/[controller]")]
+    [Route("api/categorias")]
     [ApiController]
     public class CategoriasController : ControllerBase
     {

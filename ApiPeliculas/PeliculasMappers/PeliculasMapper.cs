@@ -1,5 +1,7 @@
 ﻿using ApiPeliculas.Modelos;
-using ApiPeliculas.Modelos.Dtos;
+using ApiPeliculas.Modelos.Dtos.CategoriaDtos;
+using ApiPeliculas.Modelos.Dtos.PeliculaDtos;
+using ApiPeliculas.Modelos.Dtos.UsuarioDtos;
 using AutoMapper;
 
 namespace ApiPeliculas.PeliculasMapper
@@ -13,6 +15,8 @@ namespace ApiPeliculas.PeliculasMapper
 
             CreateMap<Pelicula, PeliculaDto>().ReverseMap();
             CreateMap<Pelicula, CrearPeliculaDto>().ReverseMap();
+
+            CreateMap<Usuario, UsuarioDto>().ReverseMap();
         }
     }
 }

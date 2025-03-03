@@ -1,6 +1,6 @@
 ﻿using System.ComponentModel.DataAnnotations;
 
-namespace ApiPeliculas.Modelos.Dtos
+namespace ApiPeliculas.Modelos.Dtos.CategoriaDtos
 {
     public class CrearCategoriaDto
     {
