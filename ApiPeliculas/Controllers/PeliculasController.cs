@@ -3,6 +3,7 @@ using ApiPeliculas.Modelos.Dtos;
 using ApiPeliculas.Modelos.Dtos.PeliculaDtos;
 using ApiPeliculas.Repositorio.IRepositorio;
 using AutoMapper;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using static ApiPeliculas.Modelos.Dtos.PeliculaDtos.CrearPeliculaDto;
 
@@ -25,11 +26,10 @@ namespace ApiPeliculas.Controllers
             _ctrepo = ctrepo;
         }
 
-
+        [AllowAnonymous]
         [HttpGet]
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status403Forbidden)]
-
         public IActionResult GetPeliculas()
         {
             var listaPeliculas = _pelrepo.GetPeliculas();
@@ -42,6 +42,7 @@ namespace ApiPeliculas.Controllers
         }
 
 
+        [AllowAnonymous]
         [HttpGet("{peliculaId:int}", Name = "GetPelicula")]
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status403Forbidden)]
@@ -59,6 +60,7 @@ namespace ApiPeliculas.Controllers
         }
 
 
+        [Authorize(Roles = "Admin")]
         [HttpPost]
         [ProducesResponseType(StatusCodes.Status201Created)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
@@ -101,7 +103,7 @@ namespace ApiPeliculas.Controllers
         }
 
 
-
+        [Authorize(Roles = "Admin")]
         [HttpPatch("{peliculaId:int}")]
         [ProducesResponseType(StatusCodes.Status204NoContent)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
@@ -141,6 +143,7 @@ namespace ApiPeliculas.Controllers
         }
 
 
+        [Authorize(Roles = "Admin")]
         [HttpDelete("{peliculaId:int}")]
         [ProducesResponseType(StatusCodes.Status204NoContent)]
         [ProducesResponseType(StatusCodes.Status404NotFound)]
@@ -164,6 +167,7 @@ namespace ApiPeliculas.Controllers
         }
 
 
+        [AllowAnonymous]
         [HttpPatch("GetPeliculaEnCategoria/{categoriaId:int}")]
         [ProducesResponseType(StatusCodes.Status204NoContent)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
@@ -184,6 +188,8 @@ namespace ApiPeliculas.Controllers
             return Ok(listaPeliculasDTO);
         }
 
+
+        [AllowAnonymous]
         [HttpPatch("GetPeliculaPorNombre")]
         [ProducesResponseType(StatusCodes.Status204NoContent)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]

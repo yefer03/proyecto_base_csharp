@@ -2,10 +2,13 @@
 using ApiPeliculas.Modelos.Dtos.CategoriaDtos;
 using ApiPeliculas.Repositorio.IRepositorio;
 using AutoMapper;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using XAct.Messages;
 
 namespace ApiPeliculas.Controllers
 {
+    //[Authorize]
     [Route("api/categorias")]
     [ApiController]
     public class CategoriasController : ControllerBase
@@ -22,6 +25,7 @@ namespace ApiPeliculas.Controllers
         }
 
 
+        [AllowAnonymous]
         [HttpGet]
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status403Forbidden)]
@@ -39,9 +43,10 @@ namespace ApiPeliculas.Controllers
         }
 
 
+        [AllowAnonymous]
         [HttpGet("{categoriaId:int}", Name = "GetCategoria")]
         [ProducesResponseType(StatusCodes.Status200OK)]
-        [ProducesResponseType(StatusCodes.Status403Forbidden)]
+        [ProducesResponseType(StatusCodes.Status403Forbidden)]  
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
         [ProducesResponseType(StatusCodes.Status404NotFound)]
         public IActionResult GetCategoria(int categoriaId)
@@ -56,6 +61,7 @@ namespace ApiPeliculas.Controllers
         }
 
 
+        [Authorize(Roles = "Admin")]
         [HttpPost]
         [ProducesResponseType(StatusCodes.Status201Created)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
@@ -91,6 +97,7 @@ namespace ApiPeliculas.Controllers
         }
 
 
+        [Authorize(Roles = "Admin")]
         [HttpPatch("{categoriaId:int}")]
         [ProducesResponseType(StatusCodes.Status204NoContent)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
@@ -125,6 +132,7 @@ namespace ApiPeliculas.Controllers
         }
 
 
+        [Authorize(Roles = "Admin")]    
         [HttpDelete("{categoriaId:int}")]
         [ProducesResponseType(StatusCodes.Status204NoContent)]
         [ProducesResponseType(StatusCodes.Status404NotFound)]
