@@ -6,6 +6,7 @@ using AutoMapper;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using System.Net;
+using XAct;
 
 namespace ApiPeliculas.Controllers
 {
@@ -33,11 +34,11 @@ namespace ApiPeliculas.Controllers
         {
             var listaUsuarios = _usRepo.GetUsuarios();
 
-            var listaUsuariosDto = new List<UsuarioDto>();
+            var listaUsuariosDto = new List<AppUsuario>();
 
             foreach (var lista in listaUsuarios)
             {
-                listaUsuariosDto.Add(_mapper.Map<UsuarioDto>(lista));
+                listaUsuariosDto.Add(_mapper.Map<AppUsuario>(lista));
             }
             return Ok(listaUsuariosDto);
         }
@@ -49,7 +50,7 @@ namespace ApiPeliculas.Controllers
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
         [ProducesResponseType(StatusCodes.Status404NotFound)]
-        public IActionResult GetUsuario(int usuarioId)
+        public IActionResult GetUsuario(string usuarioId)
         {
             var itemUsuario = _usRepo.GetUsuario(usuarioId);
 
@@ -62,6 +63,7 @@ namespace ApiPeliculas.Controllers
 
             return Ok(itemUsuarioDto);
         }
+
 
         [AllowAnonymous]
         [HttpPost("registro")]

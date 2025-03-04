@@ -168,12 +168,12 @@ namespace ApiPeliculas.Controllers
 
 
         [AllowAnonymous]
-        [HttpPatch("GetPeliculaEnCategoria/{categoriaId:int}")]
+        [HttpGet("GetPeliculasEnCategoria/{categoriaId:int}")]
         [ProducesResponseType(StatusCodes.Status204NoContent)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
         [ProducesResponseType(StatusCodes.Status401Unauthorized)]
         [ProducesResponseType(StatusCodes.Status404NotFound)]
-        public IActionResult GetPeliculaEnCategoria(int categoriaId)
+        public IActionResult GetPeliculasEnCategoria(int categoriaId)
         {
             var listaPeliculas = _pelrepo.GetPeliculasEnCategoria(categoriaId);
             if (listaPeliculas == null)
@@ -190,7 +190,7 @@ namespace ApiPeliculas.Controllers
 
 
         [AllowAnonymous]
-        [HttpPatch("GetPeliculaPorNombre")]
+        [HttpGet("GetPeliculaPorNombre")]
         [ProducesResponseType(StatusCodes.Status204NoContent)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
         [ProducesResponseType(StatusCodes.Status401Unauthorized)]

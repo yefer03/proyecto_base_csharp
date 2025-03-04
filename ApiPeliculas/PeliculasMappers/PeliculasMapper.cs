@@ -17,6 +17,9 @@ namespace ApiPeliculas.PeliculasMapper
             CreateMap<Pelicula, CrearPeliculaDto>().ReverseMap();
 
             CreateMap<Usuario, UsuarioDto>().ReverseMap();
+
+            CreateMap<AppUsuario, UsuarioDatosDto>();
+            CreateMap<AppUsuario, UsuarioDto>().ReverseMap();
         }
     }
 }
